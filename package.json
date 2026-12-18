@@ -1,7 +1,7 @@
 {
   "name": "ambar-autopost",
   "version": "1.0.0",
-  "description": "Panel multi-marca para planificar y publicar contenido en Instagram y generar emails coordinados para Shopify (Vercel + Firebase + Meta Graph API + Claude).",
+  "description": "Constela: panel multi-marca para planificar y publicar contenido en Instagram y generar emails coordinados para Shopify (Vercel + Firebase + Meta Graph API + Claude).",
   "type": "module",
   "private": true,
   "engines": {

@@ -109,26 +109,36 @@ En *Project → Settings → Environment Variables*, agrega estas (entorno
 - Dashboard: pulsa **Deploy**.
 - CLI: `vercel deploy --prod`.
 
-### Tareas automáticas (crons) → van por GitHub Actions, no por Vercel
+### Reloj: las tareas automáticas las lanza cron-job.org
 
-Para evitar los límites de crons del plan **Hobby** de Vercel (que impedían el
-deploy), las dos tareas automáticas corren **gratis en GitHub Actions**, ya
-incluidas en el repo:
+La app no publica sola: algo tiene que llamarla cada pocos minutos. Antes lo
+hacía una GitHub Action, pero GitHub la **apagó por inactividad** (6-dic-2026)
+y, mientras funcionaba, corría cada 5-8 horas en vez de cada 5 minutos. Ahora
+el reloj es **cron-job.org** (gratis, minuto exacto, no se apaga solo).
 
-- `.github/workflows/publish.yml` → publica los posts que tocan, **cada 5 min**
-  (hora exacta).
-- `.github/workflows/refresh-token.yml` → refresca los tokens de Meta, **semanal**.
+1. Crea una cuenta en <https://cron-job.org> y entra a **Cronjobs → Create cronjob**.
+2. **Publicar** (posts y correos que tocan):
+   - Title: `Constela · publicar`
+   - URL: `https://social-media-autopost.vercel.app/api/cron/publish`
+   - Execution schedule: **Every 5 minutes**
+   - Pestaña **Advanced** → *Headers* → añade
+     `Authorization` = `Bearer TU_CRON_SECRET` (el mismo valor de Vercel).
+   - Request method: `GET` (también sirve `POST`).
+   - Activa **Notify me when execution fails** para enterarte si se cae.
+3. **Refrescar tokens de Meta y Pinterest**: igual que arriba, pero
+   - Title: `Constela · tokens`
+   - URL: `https://social-media-autopost.vercel.app/api/cron/refresh-token`
+   - Schedule: una vez por semana (por ejemplo, lunes 06:00).
+4. Pulsa **Test run** en cada uno: debe responder **200**. Un **401** significa
+   que el `CRON_SECRET` no coincide con el de Vercel.
 
-Para activarlas, en **GitHub → Settings → Secrets and variables → Actions** añade:
-- Secret **`CRON_SECRET`** → el mismo valor que pusiste en Vercel.
-- Variable **`CRON_URL`** → `https://TU-APP.vercel.app` (sin barra final).
+Las GitHub Actions (`.github/workflows/`) quedan solo para lanzarlas a mano
+(Actions → Run workflow), por si alguna vez hace falta un empujón.
 
-Mientras no las configures, las Actions corren pero no hacen nada (no fallan).
-`vercel.json` ya **no** define crons, por lo que el deploy no choca con los
-límites de Hobby.
-
-> ¿Prefieres que Vercel maneje los crons? Solo con **Vercel Pro** puedes usar
-> `"crons"` cada 5 min en `vercel.json`. Con Hobby, deja las GitHub Actions.
+> Seguridad: los posts que lleven **más de 48 h atrasados** ya no se publican
+> solos (quedan como "Vencido"). Así, si el reloj se detiene, al volver no salen
+> de golpe promociones viejas. Desde el panel se les cambia la fecha o se usa
+> "Publicar ahora".
 
 ---
 

@@ -18,6 +18,7 @@ import { getBrand } from "../../lib/brands.js";
 import { renderEmail } from "../../lib/email-template.js";
 import { procesarCampana, remitente } from "../../lib/mailer.js";
 import { rewriteEmail } from "../../lib/plan.js";
+import { consumeGeneration, refundGeneration } from "../../lib/limits.js";
 
 const EDITABLE = ["subject", "previewText", "status"];
 
@@ -52,9 +53,17 @@ export default withErrors(async function handler(req, res) {
     const body = await readJson(req);
     const accion = body.action;
     if (accion === "rewrite") {
-      const r = await rewriteEmail(id, { instruction: body.instruction });
-      const { audiencia, ...limpio } = r.email;
-      return res.status(200).json({ email: limpio });
+      // Reescribir es una llamada a la IA: gasta cupo igual que regenerar un
+      // post (antes era gratis e ilimitado).
+      if (!user.admin) await consumeGeneration(user.uid, user.email);
+      try {
+        const r = await rewriteEmail(id, { instruction: body.instruction });
+        const { audiencia, ...limpio } = r.email;
+        return res.status(200).json({ email: limpio });
+      } catch (err) {
+        if (!user.admin) await refundGeneration(user.uid).catch(() => {});
+        throw err;
+      }
     }
 
     const brand = await getBrand(email.brandId);
@@ -72,6 +81,11 @@ export default withErrors(async function handler(req, res) {
       const to = String(body.to || "").trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) {
         return res.status(400).json({ error: "Escribe una dirección de correo válida para la prueba." });
+      }
+      // Una prueba a cualquier dirección servía para mandar correos a terceros
+      // con el remitente de la plataforma: fuera del admin, solo a uno mismo.
+      if (!user.admin && to.toLowerCase() !== String(user.email || "").toLowerCase()) {
+        return res.status(400).json({ error: `La prueba solo se puede mandar a tu propio correo (${user.email}).` });
       }
       const r = await procesarCampana({ ref, email, brand, soloA: to });
       return res.status(200).json(r);

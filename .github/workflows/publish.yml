@@ -1,3 +1,8 @@
+# YA NO ES EL RELOJ PRINCIPAL (dic-2026). GitHub apagaba este temporizador tras
+# 60 días sin cambios en el repo y, encendido, corría cada 5-8 horas en vez de
+# cada 5 minutos. Ahora llama a la app cron-job.org (ver DEPLOY.md, "Reloj").
+# Se deja solo para lanzarlo a mano desde Actions → Run workflow.
+#
 # Publicación de posts programados, gratis vía GitHub (cada 5 minutos).
 #
 # La app NO usa crons de Vercel (el plan Hobby los limita y complicaba el
@@ -13,8 +18,6 @@
 name: publish-scheduled-posts
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch: {}
 
 jobs:

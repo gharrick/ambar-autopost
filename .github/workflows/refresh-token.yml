@@ -1,3 +1,8 @@
+# YA NO ES EL RELOJ PRINCIPAL (dic-2026). GitHub apagaba este temporizador tras
+# 60 días sin cambios en el repo y, encendido, corría cada 5-8 horas en vez de
+# cada 5 minutos. Ahora llama a la app cron-job.org (ver DEPLOY.md, "Reloj").
+# Se deja solo para lanzarlo a mano desde Actions → Run workflow.
+#
 # Refresco semanal de los tokens de Meta (Instagram/Facebook), gratis vía GitHub.
 #
 # Vercel (plan Hobby) limita las tareas automáticas, así que movemos también el
@@ -9,8 +14,6 @@
 name: refresh-meta-token
 
 on:
-  schedule:
-    - cron: "0 6 * * 1"
   workflow_dispatch: {}
 
 jobs:

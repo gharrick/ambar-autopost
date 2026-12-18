@@ -1,4 +1,4 @@
-// public/app.js — Sincro
+// public/app.js — Constela
 // SPA sin dependencias que implementa el diseño Postia.dc: landing pública,
 // login (email/Google) y panel multi-marca con dashboard, generador de plan IA,
 // calendario, cola, analíticas, precios, conexiones y ajustes.
@@ -30,22 +30,22 @@ const I18N = {
     tagline: "Un mensaje, todas tus redes", brand: "Marca activa", addBrand: "Añadir marca",
     newPlan: "Crear nuevo calendario de publicaciones", add: "Añadir", moreLabel: "Más", logout: "Salir",
     nav: { dashboard: "Panel", create: "Crear plan", calendar: "Calendario", queue: "Cola", analytics: "Analíticas", pricing: "Planes", connections: "Conexiones", settings: "Ajustes" },
-    subs: { dashboard: "Contenido coordinado de", create: "Genera el contenido con IA", calendar: "Instagram y emails agendados", queue: "Todas las piezas de contenido", analytics: "Actividad de tu contenido", pricing: "Planes de Sincro", connections: "Cuentas conectadas de", settings: "Marcas y preferencias" },
+    subs: { dashboard: "Contenido coordinado de", create: "Genera el contenido con IA", calendar: "Instagram y emails agendados", queue: "Todas las piezas de contenido", analytics: "Actividad de tu contenido", pricing: "Planes de Constela", connections: "Cuentas conectadas de", settings: "Marcas y preferencias" },
     land: {
       menu: { what: "Qué es", how: "Cómo funciona", features: "Funciones", pricing: "Precios" },
       enter: "Entrar a la app", heroBadge: "Marketing en sincronía", heroTitle: "Todas tus redes, un solo mensaje.",
-      heroSub: "Sincro coordina Instagram, Facebook y tus emails para cada marca. Pídele a la IA el plan de la semana, toma las fotos de tu web y publica en todos tus canales a la vez.",
+      heroSub: "Constela coordina Instagram, Facebook y tus emails para cada marca. Pídele a la IA el plan de la semana, toma las fotos de tu web y publica en todos tus canales a la vez.",
       heroCta: "Prueba gratis", heroCta2: "Ver cómo funciona", mockTitle: "Semana coordinada",
       mockRows: [["Instagram", "Lun 09:00", "Post de producto destacado"], ["Email", "Mié 08:00", "Email de campaña"], ["Instagram", "Vie 19:00", "Testimonios de clientas"]],
       strip: "Conecta tus canales y plataformas favoritas",
-      whatTitle: "¿Qué es Sincro?", whatSub: "Una sola herramienta para que todas tus redes y emails digan lo mismo, al mismo tiempo.",
+      whatTitle: "¿Qué es Constela?", whatSub: "Una sola herramienta para que todas tus redes y emails digan lo mismo, al mismo tiempo.",
       what: [["Integra todos tus canales", "Instagram, Facebook y email conectados en un solo lugar, por cada una de tus marcas."], ["Un mensaje coordinado", "La IA crea posts y emails alineados para que tu marca diga lo mismo en todos lados."], ["Guía a tus clientes", "Del primer post al email de compra: acompaña a tu cliente por todos tus canales."]],
       howTitle: "Cómo funciona", howSub: "De la idea al contenido publicado en tres pasos.",
-      how: [["01", "Conecta tus canales", "Vincula Instagram, Facebook, tu web y tu tienda."], ["02", "Pide tu plan a la IA", "Describe tu objetivo de la semana y Sincro genera posts y emails con fotos de tu web."], ["03", "Publica en sincronía", "Revisa el calendario y publica coordinado, a la hora ideal."]],
+      how: [["01", "Conecta tus canales", "Vincula Instagram, Facebook, tu web y tu tienda."], ["02", "Pide tu plan a la IA", "Describe tu objetivo de la semana y Constela genera posts y emails con fotos de tu web."], ["03", "Publica en sincronía", "Revisa el calendario y publica coordinado, a la hora ideal."]],
       featTitle: "Todo lo que tu marca necesita",
-      feats: [["Multi-marca", "Gestiona varias marcas, cada una con sus canales."], ["IG + email coordinados", "Tus redes y tu email siempre alineados."], ["Fotos desde tu web", "Sincro toma las imágenes directo de tu sitio."], ["Cuentas de inspiración", "La IA aprende el estilo de las cuentas que elijas."]],
+      feats: [["Multi-marca", "Gestiona varias marcas, cada una con sus canales."], ["IG + email coordinados", "Tus redes y tu email siempre alineados."], ["Fotos desde tu web", "Constela toma las imágenes directo de tu sitio."], ["Cuentas de inspiración", "La IA aprende el estilo de las cuentas que elijas."]],
       ctaTitle: "Empieza a publicar en sincronía", ctaSub: "Coordina todas tus redes y emails desde un solo lugar.", seePlans: "Ver planes",
-      footer: "© 2026 Sincro · Un mensaje, todas tus redes.",
+      footer: "© 2026 Constela · Un mensaje, todas tus redes.",
     },
     auth: { login: "Entrar", signup: "Crear cuenta", email: "Email", pw: "Contraseña", pw2: "Repite la contraseña", pwMin: "Contraseña (mínimo 6 caracteres)", google: "Continuar con Google", first: "¿Primera vez aquí?", have: "¿Ya tienes cuenta?", forgot: "¿Olvidaste tu contraseña?", welcome: "Cuenta creada ✓ ¡Bienvenida!" },
     dash: { statsWeek: "Piezas esta semana", published: "Publicados", pending: "En cola", emails: "Emails listos", upcoming: "Próximo contenido coordinado", viewCalendar: "Ver calendario", channels: "Canales de la marca", manage: "Gestionar canales", inspiration: "Cuentas de inspiración", inspirationHint: "La IA estudia estas cuentas para inspirar el tono y estilo de cada marca.", nothing: "Nada agendado aún. Genera tu primer plan ✦" },
@@ -55,7 +55,7 @@ const I18N = {
     regen: { btn: "✦ Generar otro post", title: "Generar otro post", hint: "Se reemplaza el post de ese día por uno nuevo, con un producto distinto. El día y la hora no cambian.", label: "¿Algo en particular? (opcional)", ph: "ej: que sea de aros o collares, o algo de marca sin precio", cancel: "Cancelar", go: "Generar ✦", working: "Generando…", done: "✅ Listo, tienes un post nuevo para ese día." },
     ana: { published: "Publicados (total)", queue: "En cola", emailsReady: "Emails listos", errors: "Con error", activity: "Actividad de los últimos 7 días", top: "Últimas publicaciones", soon: "Las métricas de alcance e interacción de Instagram llegarán pronto.", none: "Aún no hay publicaciones." },
     pricing: { title: "Elige tu plan", subtitle: "Todos los planes incluyen Instagram, Facebook y email coordinados con IA. Solo cambia cuántas marcas puedes gestionar.", perMonth: "/mes", popular: "Más popular", choose: "Elegir plan", brands1: "1 marca", brandsN: "{n} marcas", soon: "Muy pronto podrás contratar tu plan desde aquí. Escríbenos para partir hoy.", features: ["Posts de Instagram con IA", "Emails coordinados", "Fotos desde tu web o Shopify", "Publicación automática", "Soporte por email"] },
-    conn: { social: "Redes sociales", socialHint: "Conecta las cuentas donde Sincro publicará el contenido de esta marca.", store: "Email y tienda", storeHint: "Desde dónde se toman los productos y se preparan los emails.", connect: "Conectar", reconnect: "Reconectar", connected: "Conectado", notConnected: "Sin conectar", soon: "Próximamente", igDetail: "publica tus posts automáticamente", change: "Cambiar cuenta", fbDetail: "publica también en tu Página (usa la conexión de Instagram)", pinDetail: "pines automáticos de tus productos", shopifyDetail: "productos y precios exactos", webDetail: "fotos y productos de tu sitio", inspoLong: "Añade cuentas de Instagram de referencia. La IA analiza su estilo, tono y formatos para generar contenido alineado con esta marca.", inspoPh: "@usuario_de_instagram", activate: "Activar", advanced: "Opciones avanzadas (credenciales manuales de Instagram)", guide: "📖 Ver guía paso a paso", fbNote: "Facebook usará el perfil que tengas abierto en este navegador: revisa el resumen antes de confirmar." },
+    conn: { social: "Redes sociales", socialHint: "Conecta las cuentas donde Constela publicará el contenido de esta marca.", store: "Email y tienda", storeHint: "Desde dónde se toman los productos y se preparan los emails.", connect: "Conectar", reconnect: "Reconectar", connected: "Conectado", notConnected: "Sin conectar", soon: "Próximamente", igDetail: "publica tus posts automáticamente", change: "Cambiar cuenta", fbDetail: "publica también en tu Página (usa la conexión de Instagram)", pinDetail: "pines automáticos de tus productos", shopifyDetail: "productos y precios exactos", webDetail: "fotos y productos de tu sitio", inspoLong: "Añade cuentas de Instagram de referencia. La IA analiza su estilo, tono y formatos para generar contenido alineado con esta marca.", inspoPh: "@usuario_de_instagram", activate: "Activar", advanced: "Opciones avanzadas (credenciales manuales de Instagram)", guide: "📖 Ver guía paso a paso", fbNote: "Facebook usará el perfil que tengas abierto en este navegador: revisa el resumen antes de confirmar." },
     settings: { brands: "Mis marcas", prefs: "Preferencias", lang: "Idioma", langHint: "Idioma de la interfaz", auto: "Aprobar automáticamente", autoHint: "Publica sin revisión manual", edit: "Editar", newBrand: "Nueva marca", name: "Nombre de la marca", web: "Página web", webSub: "de donde se sacan fotos y productos", voice: "Voz de la marca", tone: "Tono", audience: "Público", currency: "Moneda", language: "Idioma del contenido", hashtags: "Hashtags fijos", hashtagsSub: "opcional — la IA genera los de cada post", save: "Guardar cambios", createBrand: "Crear marca", delete: "Eliminar marca", saved: "Cambios guardados ✓", created: "Marca creada ✓" },
     common: { soon: "Próximamente", loading: "Cargando…", confirmDel: "¿Eliminar definitivamente?", today: "Hoy" },
   },
@@ -63,22 +63,22 @@ const I18N = {
     tagline: "One message, every channel", brand: "Active brand", addBrand: "Add brand",
     newPlan: "Create new posting calendar", add: "Add", moreLabel: "More", logout: "Log out",
     nav: { dashboard: "Dashboard", create: "Create plan", calendar: "Calendar", queue: "Queue", analytics: "Analytics", pricing: "Plans", connections: "Connections", settings: "Settings" },
-    subs: { dashboard: "Coordinated content for", create: "Generate your content with AI", calendar: "Instagram + email this week", queue: "All content pieces", analytics: "Your content activity", pricing: "Sincro plans", connections: "Connected accounts for", settings: "Brands and preferences" },
+    subs: { dashboard: "Coordinated content for", create: "Generate your content with AI", calendar: "Instagram + email this week", queue: "All content pieces", analytics: "Your content activity", pricing: "Constela plans", connections: "Connected accounts for", settings: "Brands and preferences" },
     land: {
       menu: { what: "What it is", how: "How it works", features: "Features", pricing: "Pricing" },
       enter: "Open the app", heroBadge: "Marketing in sync", heroTitle: "Every channel, one message.",
-      heroSub: "Sincro coordinates Instagram, Facebook and your emails for each brand. Ask AI for your weekly plan, pull photos from your site and publish everywhere at once.",
+      heroSub: "Constela coordinates Instagram, Facebook and your emails for each brand. Ask AI for your weekly plan, pull photos from your site and publish everywhere at once.",
       heroCta: "Try it free", heroCta2: "See how it works", mockTitle: "Coordinated week",
       mockRows: [["Instagram", "Mon 09:00", "Featured product post"], ["Email", "Wed 08:00", "Campaign email"], ["Instagram", "Fri 19:00", "Customer testimonials"]],
       strip: "Connect your favorite channels and platforms",
-      whatTitle: "What is Sincro?", whatSub: "One tool that makes all your social channels and emails say the same thing, at the same time.",
+      whatTitle: "What is Constela?", whatSub: "One tool that makes all your social channels and emails say the same thing, at the same time.",
       what: [["Integrate every channel", "Instagram, Facebook and email connected in one place, for each of your brands."], ["One coordinated message", "AI creates aligned posts and emails so your brand says the same thing everywhere."], ["Guide your customers", "From the first post to the purchase email: walk your customer across every channel."]],
       howTitle: "How it works", howSub: "From idea to published content in three steps.",
-      how: [["01", "Connect your channels", "Link Instagram, Facebook, your site and your store."], ["02", "Ask AI for a plan", "Describe your weekly goal and Sincro generates posts and emails with photos from your site."], ["03", "Publish in sync", "Review the calendar and publish everywhere, at the perfect time."]],
+      how: [["01", "Connect your channels", "Link Instagram, Facebook, your site and your store."], ["02", "Ask AI for a plan", "Describe your weekly goal and Constela generates posts and emails with photos from your site."], ["03", "Publish in sync", "Review the calendar and publish everywhere, at the perfect time."]],
       featTitle: "Everything your brand needs",
-      feats: [["Multi-brand", "Manage several brands, each with its own channels."], ["IG + email in sync", "Your socials and email always aligned."], ["Photos from your site", "Sincro pulls images straight from your website."], ["Inspiration accounts", "AI learns the style of the accounts you pick."]],
+      feats: [["Multi-brand", "Manage several brands, each with its own channels."], ["IG + email in sync", "Your socials and email always aligned."], ["Photos from your site", "Constela pulls images straight from your website."], ["Inspiration accounts", "AI learns the style of the accounts you pick."]],
       ctaTitle: "Start publishing in sync", ctaSub: "Coordinate all your channels and emails from one place.", seePlans: "See plans",
-      footer: "© 2026 Sincro · One message, every channel.",
+      footer: "© 2026 Constela · One message, every channel.",
     },
     auth: { login: "Log in", signup: "Create account", email: "Email", pw: "Password", pw2: "Repeat password", pwMin: "Password (min. 6 characters)", google: "Continue with Google", first: "First time here?", have: "Already have an account?", forgot: "Forgot your password?", welcome: "Account created ✓ Welcome!" },
     dash: { statsWeek: "Pieces this week", published: "Published", pending: "Queued", emails: "Emails ready", upcoming: "Upcoming coordinated content", viewCalendar: "View calendar", channels: "Brand channels", manage: "Manage channels", inspiration: "Inspiration accounts", inspirationHint: "AI studies these accounts to inspire each brand's tone and style.", nothing: "Nothing scheduled yet. Generate your first plan ✦" },
@@ -88,7 +88,7 @@ const I18N = {
     regen: { btn: "✦ Generate another post", title: "Generate another post", hint: "That day's post is replaced with a new one, using a different product. Day and time stay the same.", label: "Anything specific? (optional)", ph: "e.g. make it earrings or necklaces, or a brand post with no price", cancel: "Cancel", go: "Generate ✦", working: "Generating…", done: "✅ Done, that day has a new post." },
     ana: { published: "Published (total)", queue: "Queued", emailsReady: "Emails ready", errors: "Errored", activity: "Last 7 days of activity", top: "Latest publications", soon: "Instagram reach and engagement metrics coming soon.", none: "No publications yet." },
     pricing: { title: "Choose your plan", subtitle: "Every plan includes AI-coordinated Instagram, Facebook and email. Only the number of brands changes.", perMonth: "/mo", popular: "Most popular", choose: "Choose plan", brands1: "1 brand", brandsN: "{n} brands", soon: "Soon you'll be able to subscribe right here. Contact us to start today.", features: ["AI Instagram posts", "Coordinated emails", "Photos from your site or Shopify", "Automatic publishing", "Email support"] },
-    conn: { social: "Social channels", socialHint: "Connect the accounts where Sincro will publish this brand's content.", store: "Email & store", storeHint: "Where products come from and emails are prepared.", connect: "Connect", reconnect: "Reconnect", connected: "Connected", notConnected: "Not connected", soon: "Coming soon", igDetail: "publishes your posts automatically", change: "Change account", fbDetail: "also publish to your Page (uses the Instagram connection)", pinDetail: "automatic product pins", shopifyDetail: "exact products and prices", webDetail: "photos and products from your site", inspoLong: "Add reference Instagram accounts. AI analyzes their style, tone and formats to generate aligned content.", inspoPh: "@instagram_handle", activate: "Enable", advanced: "Advanced options (manual Instagram credentials)", guide: "📖 Step-by-step guide", fbNote: "Facebook will use whichever profile is open in this browser: check the summary before confirming." },
+    conn: { social: "Social channels", socialHint: "Connect the accounts where Constela will publish this brand's content.", store: "Email & store", storeHint: "Where products come from and emails are prepared.", connect: "Connect", reconnect: "Reconnect", connected: "Connected", notConnected: "Not connected", soon: "Coming soon", igDetail: "publishes your posts automatically", change: "Change account", fbDetail: "also publish to your Page (uses the Instagram connection)", pinDetail: "automatic product pins", shopifyDetail: "exact products and prices", webDetail: "photos and products from your site", inspoLong: "Add reference Instagram accounts. AI analyzes their style, tone and formats to generate aligned content.", inspoPh: "@instagram_handle", activate: "Enable", advanced: "Advanced options (manual Instagram credentials)", guide: "📖 Step-by-step guide", fbNote: "Facebook will use whichever profile is open in this browser: check the summary before confirming." },
     settings: { brands: "My brands", prefs: "Preferences", lang: "Language", langHint: "Interface language", auto: "Auto-approve", autoHint: "Publish without manual review", edit: "Edit", newBrand: "New brand", name: "Brand name", web: "Website", webSub: "where photos and products come from", voice: "Brand voice", tone: "Tone", audience: "Audience", currency: "Currency", language: "Content language", hashtags: "Fixed hashtags", hashtagsSub: "optional — AI generates per-post hashtags", save: "Save changes", createBrand: "Create brand", delete: "Delete brand", saved: "Saved ✓", created: "Brand created ✓" },
     common: { soon: "Coming soon", loading: "Loading…", confirmDel: "Delete permanently?", today: "Today" },
   },
@@ -206,7 +206,7 @@ function chanChip(id, size = 24) {
   return `<span class="chip" style="width:${size}px;height:${size}px;background:${c.bg};color:${c.ink};font-size:${Math.round(size * 0.45)}px">${c.glyph}</span>`;
 }
 function logo(size = 34) {
-  return `<img src="/assets/sincro-logo.png" alt="Sincro" style="width:${size}px;height:${size}px;border-radius:10px;object-fit:cover" />`;
+  return `<img src="/assets/constela-logo.png" alt="Constela" style="width:${size}px;height:${size}px;border-radius:10px;object-fit:cover" />`;
 }
 
 async function api(path, { method = "GET", body } = {}) {
@@ -282,7 +282,7 @@ function renderLanding() {
   root.innerHTML = `
   <div>
     <nav class="land-nav">
-      <div class="logo-lockup">${logo(36)}<div class="name">Sincro</div></div>
+      <div class="logo-lockup">${logo(36)}<div class="name">Constela</div></div>
       <div class="links">
         <a href="#what">${L.menu.what}</a><a href="#how">${L.menu.how}</a>
         <a href="#features">${L.menu.features}</a><a href="#pricing">${L.menu.pricing}</a>
@@ -387,7 +387,7 @@ function renderAuth(mode = "login") {
   <div class="login-wrap">
     <div class="login-card">
       <div class="logo-lockup" data-go-landing style="cursor:pointer">${logo(40)}</div>
-      <h1>Sincro</h1>
+      <h1>Constela</h1>
       <p>${isReg ? A.signup : t().tagline}</p>
       <form id="authForm">
         <div class="field"><input type="email" id="emailInput" placeholder="${A.email}" autocomplete="email" autofocus /></div>
@@ -449,7 +449,7 @@ function renderShell(contentHtml, afterMount) {
   root.innerHTML = `
   <div class="app">
     <aside class="sidebar">
-      <div class="side-logo" data-go-landing>${logo(34)}<div><div class="name">Sincro</div><div class="tag">${T.tagline}</div></div></div>
+      <div class="side-logo" data-go-landing>${logo(34)}<div><div class="name">Constela</div><div class="tag">${T.tagline}</div></div></div>
       <div class="brand-switch">
         <button data-brand-menu>
           <span class="brand-dot" style="background:${brandGradient(bi)}"></span>
@@ -1025,7 +1025,7 @@ function renderQueue() {
           </div>
           ${statusBadge(p.status)}
           <div class="btn-row" style="flex-shrink:0">
-            ${p._ch === "ig" && ["pending", "error"].includes(p.status) ? `<button class="btn primary sm" data-pub="${p.id}">${Q.publishNow}</button>` : ""}
+            ${p._ch === "ig" && ["pending", "error", "expired"].includes(p.status) ? `<button class="btn primary sm" data-pub="${p.id}">${Q.publishNow}</button>` : ""}
             ${p._ch === "email" ? `<button class="btn ghost sm" data-vemail="${p.id}">${Q.view}</button>` : ""}
             <button class="btn ghost sm" data-del="${p._ch}:${p.id}">✕</button>
           </div>
@@ -1233,8 +1233,8 @@ function renderConnections() {
 
       <h2 style="margin:0 0 4px;font-size:16px;font-weight:800">${en ? "Email campaigns" : "Campañas de email"}</h2>
       <p style="margin:0 0 18px" class="hint">${en
-        ? "Sincro sends the campaigns itself. Nothing is copied anywhere else."
-        : "Sincro manda las campañas por su cuenta. No hay que copiar nada a ninguna otra parte."}</p>
+        ? "Constela sends the campaigns itself. Nothing is copied anywhere else."
+        : "Constela manda las campañas por su cuenta. No hay que copiar nada a ninguna otra parte."}</p>
       <div class="card" style="margin-bottom:32px">
         <div class="row">
           <div class="field"><label>${en ? "Sender" : "Remitente"}</label>
@@ -1683,8 +1683,8 @@ function openPostModal(post) {
       <p style="white-space:pre-line;font-size:13.5px;line-height:1.6;max-height:260px;overflow:auto">${esc(post.caption)}</p>
       ${post.error ? `<div class="notice">${esc(post.error)}</div>` : ""}
       <div class="btn-row" style="justify-content:flex-end">
-        ${["pending", "error"].includes(post.status) ? `<button class="btn ghost" data-mregen>${t().regen.btn}</button>` : ""}
-        ${["pending", "error"].includes(post.status) ? `<button class="btn primary" data-mpub>${Q.publishNow}</button>` : ""}
+        ${["pending", "error", "expired"].includes(post.status) ? `<button class="btn ghost" data-mregen>${t().regen.btn}</button>` : ""}
+        ${["pending", "error", "expired"].includes(post.status) ? `<button class="btn primary" data-mpub>${Q.publishNow}</button>` : ""}
         <button class="btn danger" data-mdel>${Q.del}</button>
         <button class="btn ghost" data-close>OK</button>
       </div>
@@ -1756,7 +1756,7 @@ function openRegenModal(post) {
 
 /**
  * Vista del email con su envío. Antes esta ventana solo servía para copiar el
- * HTML y pegarlo en Shopify Email; desde el 14-ago-2026 Sincro manda las
+ * HTML y pegarlo en Shopify Email; desde el 14-ago-2026 Constela manda las
  * campañas por su cuenta (Amazon SES) y aquí se dispara el envío.
  *
  * "Enviar prueba" va a una sola dirección y no toca el estado de la campaña:
