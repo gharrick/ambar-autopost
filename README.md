@@ -1,4 +1,6 @@
-# Autopost — Instagram + Shopify Email, coordinados y multi-marca
+# Constela — Instagram, Facebook, Pinterest y email, coordinados y multi-marca
+
+> Antes se llamaba **Sincro** (y antes, Autopost).
 
 App para planificar y publicar contenido de varias marcas desde un solo panel:
 

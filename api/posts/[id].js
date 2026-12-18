@@ -26,6 +26,15 @@ export default withErrors(async function handler(req, res) {
     const body = await readJson(req);
     const patch = { updatedAt: Date.now() };
     for (const k of EDITABLE) if (body[k] !== undefined) patch[k] = body[k];
+    // Un post vencido al que le dan una fecha nueva vuelve a la cola.
+    if (
+      patch.scheduledFor !== undefined &&
+      body.status === undefined &&
+      existing.data().status === "expired"
+    ) {
+      patch.status = "pending";
+      patch.error = null;
+    }
     await ref.set(patch, { merge: true });
     const snap = await ref.get();
     return res.status(200).json({ post: { id: snap.id, ...snap.data() } });

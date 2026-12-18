@@ -35,6 +35,23 @@ async function publishDue(res) {
   for (const doc of snap.docs) {
     const post = doc.data();
 
+    // Un post que pasó más de 48 h sin salir ya no se publica solo. Antes esta
+    // regla solo se aplicaba cuando la publicación FALLABA: si el reloj se
+    // detenía (el 6-dic-2026 GitHub apagó el temporizador por inactividad),
+    // al volver salían de golpe todos los atrasados, con promociones vencidas.
+    const atraso = now - (post.scheduledFor || 0);
+    if (atraso > VENCE_MS) {
+      const dias = Math.floor(atraso / 864e5);
+      await doc.ref.update({
+        status: "expired",
+        error:
+          `No se publicó a tiempo: su hora era hace ${dias} día${dias === 1 ? "" : "s"}. ` +
+          `Si todavía sirve, cámbiale la fecha o usa "Publicar ahora".`,
+      });
+      results.push({ id: doc.id, skipped: "vencido" });
+      continue;
+    }
+
     // Cortafuegos de rate limit por marca.
     try {
       if (!limitCache.has(post.brandId)) {
